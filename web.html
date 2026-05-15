@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple To Do List</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f7f8;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      background:white;
+      width:320px;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      text-align:center;
+      color:#5c6b73;
+      margin-bottom:20px;
+    }
+
+    .input-box{
+      display:flex;
+      gap:10px;
+    }
+
+    input{
+      flex:1;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      outline:none;
+    }
+
+    button{
+      padding:10px 15px;
+      border:none;
+      background:#8ecae6;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#6fb3d2;
+    }
+
+    ul{
+      margin-top:20px;
+      list-style:none;
+    }
+
+    li{
+      background:#edf6f9;
+      padding:10px;
+      border-radius:8px;
+      margin-bottom:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .delete{
+      background:#ffb4a2;
+      padding:5px 10px;
+      font-size:12px;
+    }
+
+    .delete:hover{
+      background:#e5989b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>To Do List</h2>
+
+    <div class="input-box">
+      <input type="text" id="taskInput" placeholder="Add task...">
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let input = document.getElementById("taskInput");
+      let task = input.value;
+
+      if(task === ""){
+        alert("Please enter a task");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.innerHTML = `
+        ${task}
+        <button class="delete" onclick="removeTask(this)">Delete</button>
+      `;
+
+      document.getElementById("taskList").appendChild(li);
+
+      input.value = "";
+    }
+
+    function removeTask(button){
+      button.parentElement.remove();
+    }
+  </script>
+
+</body>
+</html>
